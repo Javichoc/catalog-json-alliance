@@ -47,7 +47,7 @@ export const PreviewBanner = ({ banner, lang }: Propps) => {
             >
                 {
                     isImage && (<img
-                        src="https://stolamedia.blob.core.windows.net/lamedia/BANNER%20360/HOLIDAYS%202024.png"
+                        src={background?.imageSrc}
                         className="rounded-lg
                         h-[150px]
                         object-cover
