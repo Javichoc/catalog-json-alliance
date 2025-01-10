@@ -51,6 +51,7 @@ export const PreviewBanner = ({ banner, lang }: Propps) => {
                         className="rounded-lg
                         h-[150px]
                         object-cover
+                        w-full
                     "
                         alt="Holiday Banner"
                         height={150}
