@@ -27,11 +27,8 @@ export const JsonPreview = () => {
                 >
                     <pre
                         className="text-white">
-                        <code
-                            color="white"
-                        >
+                        
                             {JSON.stringify(json, null, 2)}
-                        </code>
                     </pre>
                     <div>
                         <Button

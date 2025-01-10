@@ -1,13 +1,15 @@
 import { JsonForm } from "@/components/form/jsonForm";
 import { HtmlPreview } from "@/components/htmlPreview";
 import { JsonPreview } from "@/components/jsonPreview";
+import { RenderLinks } from "@/components/renderLinks";
 import { SendNotification } from "@/components/sendNotification";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Home() {
   
   return (
-    <div className=" justify-center">
+    <div className=" justify-center pt-3 pl-3">
+      <RenderLinks />
       <div className=" grid grid-cols-4 max-w-7xl mx-auto" >
         <div className="w-full p-4 col-span-2">
           <Tabs defaultValue="info" className="w-full">
