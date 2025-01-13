@@ -12,7 +12,7 @@ export const RenderBanners = () => {
             className="w-full space-y-4"
         >
             <PreviewBanner banner={bannerEn} lang="en-US"/>
-            <PreviewBanner banner={bannerEs} lang="es-ES"/>
+            <PreviewBanner banner={bannerEs} lang="en-US"/>
             <PreviewBanner banner={translatios.find(t => t.lang === 'ru-RU')} lang="ru-RU"/>
             <PreviewBanner banner={translatios.find(t => t.lang === 'zh-CN')} lang="zh-CN"/>
         </div>

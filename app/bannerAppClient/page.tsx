@@ -25,7 +25,7 @@ export default function Page() {
               <TranslationForm lang="en-US" />
             </TabsContent>
             <TabsContent value="es-us">
-              <TranslationForm lang="es-ES" />
+              <TranslationForm lang="es-US" />
             </TabsContent>
             <TabsContent value="ru-ru">
               <TranslationForm lang="ru-RU" />

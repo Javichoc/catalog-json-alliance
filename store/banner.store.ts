@@ -27,7 +27,7 @@ export interface ButtonLink {
   borderColor: string
   textColor: string
 }
-export type Languages = "en-US" | "es-ES"|"ru-RU" | "zh-CN"
+export type Languages = "en-US" | "es-US"|"ru-RU" | "zh-CN"
 
 
 const stateTanslation: Translation[] = [
@@ -50,7 +50,7 @@ const stateTanslation: Translation[] = [
     },
   },
   {
-    "lang": "es-ES",
+    "lang": "es-US",
     "title": "",
     "titleColor": "",
     "description": "",
