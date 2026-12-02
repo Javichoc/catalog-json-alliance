@@ -1,41 +1,38 @@
 'use client'
+import { Check, Copy } from "lucide-react";
+import { useCatalogStore } from "@/store/catalog.store";
 import { useQueueStore } from "@/store/queue.store";
+import { useActiveEnvironment } from "@/store/environment.store";
 import { Button } from "./ui/button";
+import { StatusMessage } from "./ui/status-message";
+import { useCopy } from "@/lib/use-copy";
 
+// Shows the payload that Send will post, built live from the catalog (not from a tab-synced copy).
 export const QueuePreview = () => {
-    const queue = useQueueStore(state => state);
-    const data = JSON.parse(queue.jsonMessage)
-    const data1 = data.content.html.slice(0, 20) + '...';
-    const data2 = { ...data, content: { html: data1 } };
-
-    const json = { ...queue, token: queue.token.slice(0, 30) + '...'  ,jsonMessage: data2 };
-
-    const copyToClipboard = async () => {
-        try {
-            await navigator.clipboard.writeText(JSON.stringify(queue, null, 2));
-            alert("Copied json queue to clipboard");
-        } catch (err) {
-            console.error("Failed to copy to clipboard:", err);
-        }
+    const catalog = useCatalogStore(state => state);
+    const token = useQueueStore(state => state.token);
+    const { queueIdentifier } = useActiveEnvironment();
+    const { copied, error, copy } = useCopy();
+    const jsonMessage = JSON.stringify(catalog, null, 2);
+    const payload = { queueIdentifier, token, jsonMessage };
+    const shown = {
+        ...payload,
+        token: token ? token.slice(0, 30) + '...' : "",
+        jsonMessage: JSON.stringify({ ...catalog, content: { html: catalog.content.html.slice(0, 20) + '...' } }, null, 2),
     };
+
     return (
-        <div>
-            <div className="w-full bg-gray-100 rounded-lg mt-8">
-                <code>
-                    <pre>
-                        {JSON.stringify(json, null, 2)}
-                    </pre>
-                </code>
+        <div className="space-y-3">
+            <div className="w-full overflow-x-auto rounded-lg bg-muted p-3">
+                <pre className="text-xs">
+                    {JSON.stringify(shown, null, 2)}
+                </pre>
             </div>
-            <div
-                className="pt-6"
-            >
-                <div className="grid w-full gap-1.5">
-                    <Button
-                        onClick={copyToClipboard}
-                    >Copiar Json Queue</Button>
-                </div>
-            </div>
+            <Button className="w-full" onClick={() => copy(JSON.stringify(payload, null, 2))}>
+                {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+                {copied ? "¡Copiado!" : "Copiar JSON de la cola"}
+            </Button>
+            <StatusMessage status={error ? { kind: "error", message: error } : null} />
         </div>
     )
 }
