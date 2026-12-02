@@ -1,66 +1,52 @@
+"use client";
 
+import { useState } from "react";
+import { Languages as LanguagesIcon } from "lucide-react";
+import { DeviceEmulator } from "@/components/deviceEmulator";
+import { AdvancedSection } from "@/components/formSection";
 import { TranslationForm } from "@/components/form/translationForm";
+import { PageShell } from "@/components/pageShell";
 import { PreviewJsonBanner } from "@/components/previewJsonBanner";
-import { RenderBanners } from "@/components/renderBanners";
-import { RenderLinks } from "@/components/renderLinks";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export default function Page() {
+const LANGS = [
+  { value: "en-us", lang: "en-US", label: "Inglés" },
+  { value: "es-us", lang: "es-US", label: "Español" },
+  { value: "ru-ru", lang: "ru-RU", label: "Ruso" },
+  { value: "zh-cn", lang: "zh-CN", label: "Chino" },
+] as const;
 
+export default function Page() {
+  const [lang, setLang] = useState<(typeof LANGS)[number]["lang"]>("en-US");
 
   return (
-    <div className=" justify-center pt-3 pl-3">
-      <RenderLinks />
-
-      <div className=" grid grid-cols-4 max-w-7xl mx-auto" >
-        <div className="w-full p-4 col-span-2">
-          <Tabs defaultValue="en-us" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="en-us" className="font-semibold">EN-US</TabsTrigger>
-              <TabsTrigger value="es-us" className="font-semibold">ES-US</TabsTrigger>
-              <TabsTrigger value="ru-ru" className="font-semibold">RU-RU</TabsTrigger>
-              <TabsTrigger value="zh-cn" className="font-semibold">ZH-CN</TabsTrigger>
+    <PageShell
+      title="Creador de banners"
+      form={
+        <div className="space-y-4">
+          <Tabs
+            value={lang.toLowerCase()}
+            onValueChange={(v) => setLang(LANGS.find((l) => l.value === v)!.lang)}
+            className="w-full"
+          >
+            <p className="mb-2 flex items-center gap-2 text-sm font-semibold"><LanguagesIcon className="size-4" aria-hidden="true" />Idioma del banner</p>
+            <TabsList className="grid w-full grid-cols-4" aria-label="Idioma del banner">
+              {LANGS.map(({ value, label }) => (
+                <TabsTrigger key={value} value={value} className="font-semibold">{label}</TabsTrigger>
+              ))}
             </TabsList>
-            <TabsContent value="en-us">
-              <TranslationForm lang="en-US" />
-            </TabsContent>
-            <TabsContent value="es-us">
-              <TranslationForm lang="es-US" />
-            </TabsContent>
-            <TabsContent value="ru-ru">
-              <TranslationForm lang="ru-RU" />
-            </TabsContent>
-            <TabsContent value="zh-cn">
-              <TranslationForm lang="zh-CN" />
-            </TabsContent>
-
+            {LANGS.map(({ value, lang }) => (
+              <TabsContent key={value} value={value}>
+                <TranslationForm lang={lang} />
+              </TabsContent>
+            ))}
           </Tabs>
+          <AdvancedSection>
+            <PreviewJsonBanner />
+          </AdvancedSection>
         </div>
-        <div
-          className="col-span-2"
-        >
-          <div className="w-full pt-4">
-            <Tabs defaultValue="preview" className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="preview" className="font-semibold">Preview</TabsTrigger>
-                <TabsTrigger value="json" className="font-semibold">JSON</TabsTrigger>
-
-              </TabsList>
-              <TabsContent value="preview">
-                <RenderBanners />
-              </TabsContent>
-              <TabsContent value="json">
-                <PreviewJsonBanner />
-              </TabsContent>
-
-
-            </Tabs>
-
-
-          </div>
-        </div>
-      </div>
-
-    </div>
+      }
+      preview={<DeviceEmulator initialScreen="home" lang={lang} onLangChange={setLang} />}
+    />
   )
 }

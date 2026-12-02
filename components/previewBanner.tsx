@@ -4,11 +4,15 @@
 import { Languages, Translation } from "@/store/banner.store"
 import { Label } from "./ui/label"
 
-interface Propps {
+interface Props {
     banner?: Translation
     lang?: Languages
+    hideLabel?: boolean
+    // Edge-to-edge, taller, square corners (real app home).
+    fullBleed?: boolean
+    onLinkClick?: (link?: string) => void
 }
-export const PreviewBanner = ({ banner, lang }: Propps) => {
+export const PreviewBanner = ({ banner, lang, hideLabel, fullBleed, onLinkClick }: Props) => {
     const {
         buttonLink,
         title,
@@ -28,33 +32,31 @@ export const PreviewBanner = ({ banner, lang }: Propps) => {
     const isImage = Boolean(background?.imageSrc)
     const isBackgroundColor = Boolean(background?.baseColor)
     const isTextColor = Boolean(buttonLink?.textColor)
+    const h = fullBleed ? 165 : 150
+    const round = fullBleed ? '' : 'rounded-lg'
         
     return (
         <div
             className="w-full space-y-2"
         >
-            <Label
-                className="text-lg font-bold"
-            >Preview {lang}</Label>
+            {!hideLabel && (
+                <Label
+                    className="text-lg font-bold"
+                >Vista previa {lang}</Label>
+            )}
             <div
-                className={`w-ful rounded-lg mt-8
-                    h-[150px]
-                    relative
-                `}
+                className={`w-full ${round} ${hideLabel ? '' : 'mt-8'} relative`}
                 style={{
+                    height: h,
                     background: isBackgroundColor ? background?.baseColor : `transparent`,
                 }}
             >
                 {
                     isImage && (<img
                         src={background?.imageSrc}
-                        className="rounded-lg
-                        h-[150px]
-                        object-cover
-                        w-full
-                    "
-                        alt="Holiday Banner"
-                        height={150}
+                        className={`${round} object-cover w-full`}
+                        style={{ height: h }}
+                        alt="Banner promocional"
                     />)
                 }
 
@@ -98,6 +100,7 @@ export const PreviewBanner = ({ banner, lang }: Propps) => {
                                 <a
                                     href={buttonLink?.link}
                                     target="_blank"
+                                    onClick={onLinkClick && ((e) => { e.preventDefault(); onLinkClick(buttonLink?.link) })}
                                     className={`px-4 py-2
                             rounded-lg
                             text-sm

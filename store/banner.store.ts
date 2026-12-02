@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 export interface IBanner {
   active: boolean;
-  translatios: Translation[];
+  translations: Translation[];
 }
 
 export interface Translation {
@@ -30,7 +30,7 @@ export interface ButtonLink {
 export type Languages = "en-US" | "es-US"|"ru-RU" | "zh-CN"
 
 
-const stateTanslation: Translation[] = [
+const initialTranslations: Translation[] = [
   {
     lang: "en-US",
     title: "",
@@ -110,8 +110,8 @@ interface Actions {
 
 export const useBannerStore = create<IBanner & Actions>((set) => ({
   active: true,
-  translatios: stateTanslation,
+  translations: initialTranslations,
   setTranslation: (translation) => {
-    set({ translatios: translation })
+    set({ translations: translation })
   }
 }));
